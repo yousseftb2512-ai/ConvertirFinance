@@ -1,0 +1,19 @@
+services:
+  bankextract:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    volumes:
+      - bankextract-data:/app/data
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    cpus: 2
+
+volumes:
+  bankextract-data:

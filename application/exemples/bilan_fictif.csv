@@ -1,0 +1,8 @@
+﻿Type de document;Rubrique;Poste;Exercice N;Exercice N-1;Unité;Brut N;Amortissements N;Montant N;Montant N-1;Source;Page;Méthode;Contrôle
+Bilan;Actif;Immobilisations;2026;2025;EUR;100000;20000;80000;75000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Actif;Créances;2026;2025;EUR;30000;;30000;25000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Actif;Disponibilités;2026;2025;EUR;20000;;20000;15000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Actif;Total actif;2026;2025;EUR;150000;20000;130000;115000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Passif;Capitaux propres;2026;2025;EUR;;;75000;65000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Passif;Dettes;2026;2025;EUR;;;55000;50000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur
+Bilan;Passif;Total passif;2026;2025;EUR;;;130000;115000;bilan_fictif.pdf;1;PDF texte;Validé par utilisateur

@@ -1,0 +1,9 @@
+# Déploiement de la seule démonstration STATIQUE et fictive.
+# Aucun moteur d'import bancaire réel ni formulaire de collecte côté serveur.
+services:
+  - type: web
+    name: convertirfinance-demo
+    runtime: static
+    buildCommand: echo "Démo ConvertirFinance — aucune donnée réelle traitée"
+    staticPublishPath: ./public
+    autoDeployTrigger: off

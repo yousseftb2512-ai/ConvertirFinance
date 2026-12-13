@@ -1,0 +1,3 @@
+'use strict';
+const form=document.getElementById('lead-form');
+form.addEventListener('submit',async e=>{e.preventDefault();const out=document.getElementById('lead-result');const btn=form.querySelector('button');btn.disabled=true;try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!r.ok){const j=await r.json();throw Error(typeof j.detail==='string'?j.detail:'Vérifiez les champs.');}form.reset();out.textContent='Demande enregistrée. Elle est visible dans l’administration locale.';}catch(e){out.textContent=e.message;}finally{btn.disabled=false;}});
