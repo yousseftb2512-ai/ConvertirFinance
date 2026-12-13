@@ -1,0 +1,5 @@
+# Seul contact.php est appelable depuis le navigateur.
+<Files "config.php">
+  Require all denied
+</Files>
+Options -Indexes

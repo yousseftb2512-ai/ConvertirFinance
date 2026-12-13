@@ -1,0 +1,105 @@
+/* ConvertirFinance V5 — couche commune : navigation mobile, consentement, formulaires, pages légales, accessibilité. */
+:root{--muted:#566b7c;--focus:#0b8f7c}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Lien d'évitement */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{top:12px}
+#contenu:focus{outline:none}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* En-tête : un seul appel à l'action, menu repliable sur mobile */
+.nav-links a[aria-current="page"]{color:var(--green);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.nav-toggle{display:none;align-items:center;gap:8px;margin-left:8px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-size:13px;font-weight:700}
+.nav-toggle-bars,.nav-toggle-bars::before,.nav-toggle-bars::after{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s ease}
+.nav-toggle-bars::before,.nav-toggle-bars::after{content:"";position:absolute;left:0}
+.nav-toggle-bars::before{top:-5px}.nav-toggle-bars::after{top:5px}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars{background:transparent}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before{transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:1120px){.nav-links{gap:14px}}
+@media (max-width:980px){
+  .site-header .header-inner{flex-wrap:nowrap;min-height:66px;padding:10px 0;gap:10px}
+  .site-header .logo{font-size:19px}
+  .site-header .logo-mark{width:36px;height:36px}
+  .site-header .logo-mark svg{width:24px;height:24px}
+  .site-header .nav-cta{display:inline-flex;margin-left:auto;padding:10px 12px}
+  .nav-toggle{display:inline-flex}
+  .site-header .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;width:auto;padding:6px 22px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(16,45,68,.08);overflow:visible;white-space:normal}
+  .site-header .nav-links.is-open{display:flex}
+  .site-header .nav-links a{font-size:15px;padding:12px 0;border-bottom:1px solid #edf2f4}
+  .site-header .nav-links a:last-child{border-bottom:0}
+}
+@media (max-width:420px){.nav-toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.site-header .logo>span:last-child{font-size:17px}}
+
+/* Pied de page */
+.footer .brand-accent{color:#6fdcc0}
+.footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.footer-legal a,.footer-legal button{color:inherit;font-size:13px}
+.link-button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Liens secondaires : un seul bouton plein par écran */
+.text-cta{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9fb4bf;padding:10px 2px}
+.text-cta:hover{color:var(--green);text-decoration-color:currentColor}
+
+/* Bannière de consentement */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:620px;margin-left:auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(9,36,56,.18);padding:20px 22px}
+.consent h2{font-size:17px;margin:0 0 6px;letter-spacing:-.2px}
+.consent p{font-size:14px;line-height:1.5;margin:0 0 14px;color:#33495a}
+.consent p a{color:var(--green);text-decoration:underline}
+.consent-actions{display:flex;gap:10px;flex-wrap:wrap}
+.consent-actions button{flex:1 1 150px;min-height:44px;border-radius:9px;font-weight:750;font-size:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.consent-actions button:hover{background:#eef4f6}
+.consent[hidden]{display:none}
+
+/* Formulaire de contact */
+.contact-form .field-error{display:block;color:#a12f2f;font-size:12.5px;font-weight:600;margin-top:5px;min-height:0}
+.contact-form [aria-invalid="true"]{border-color:#c24141!important;background:#fff8f8}
+.contact-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-note.success{color:#06604f;font-weight:700}
+.form-note.error{color:#a12f2f;font-weight:700}
+.contact-form button[disabled]{opacity:.7;cursor:progress}
+
+/* Pages légales et 404 */
+.legal{max-width:760px;margin:0 auto;padding:48px 0 72px}
+.legal h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.1;margin-bottom:10px}
+.legal .updated{color:var(--muted);font-size:14px;margin-bottom:30px}
+.legal h2{font-size:21px;margin:34px 0 10px;letter-spacing:-.3px}
+.legal p,.legal li{font-size:16px;line-height:1.65;color:#2b4152}
+.legal ul{padding-left:20px}
+.legal a{color:var(--green);text-decoration:underline}
+.legal table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+.legal th,.legal td{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.legal th{background:var(--light)}
+.legal .todo{background:#fff4d6;border-radius:4px;padding:0 4px;font-weight:600}
+.legal .callout{border-left:4px solid var(--green);background:#f1f8f6;padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.notfound{min-height:60vh;display:grid;align-content:center;padding:64px 0}
+.notfound .code{font-size:clamp(84px,16vw,160px);font-weight:850;letter-spacing:-6px;line-height:.9;color:var(--navy);margin:0}
+.notfound h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:18px 0 10px}
+.notfound p{color:var(--muted);max-width:520px}
+.notfound ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0}
+.notfound ul a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Contrastes renforcés (WCAG AA) */
+.factures-page .remove-line,.remove-line{color:#9c3b37}
+.footer-grid h2{font-size:13px;margin:0 0 14px;color:#e8eef3}
+.footer-grid .link-button{display:block;color:#aabbc5;font-size:12px;margin:10px 0;text-decoration:none}
+.footer-grid .link-button:hover,.footer-grid a:not(.logo):hover{color:#fff}
+.footer-grid a:not(.logo),.footer-bottom{color:#b7c7d0}
+.contact-form .form-field{display:flex;flex-direction:column;gap:5px}
+.contact-form .muted-note,.contact-layout .muted-note{color:var(--muted)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.align-right{text-align:right}
+.text-green{color:#087c6c}
+/* Contrastes : textes secondaires assombris sur fond clair, éclaircis sur fond sombre */
+.browser-bar{color:#54707f}.window-dot{color:#07805f}
+.file-big small{color:#566b7a}.transfer{color:#5b7180}
+.converter-footer .arrow{color:#566b7c}
+.toolcard .status.future,.toolcard .status.future,.status.future{color:#56636d}.toolcard.planned .toolcard-action{color:#5d6b76}
+.trust-feature p{color:#dbe8eb}.trust-feature small{color:#bff0df}
+.trust-current span:not(.current-dot){color:#e6f2f0}.trust-disclosure{color:#d0e0e4}
+.flowarrow{color:#5b7180}.tablewrap th{color:#46606d}.ad{color:#4f6573}
+.sheet th{color:#4f6472}
+.contact-form textarea,.contact-form input{font:inherit}
+.contact-form .check-label a{color:var(--green);text-decoration:underline}
+[id]{scroll-margin-top:96px}
